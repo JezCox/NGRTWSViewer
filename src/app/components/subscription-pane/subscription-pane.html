@@ -1,0 +1,23 @@
+<mat-card class="subscription-card">
+  <mat-card-header>
+    <mat-card-title>{{ symbol }}</mat-card-title>
+    <mat-card-subtitle>{{ provider }} - {{ typeLabel }}</mat-card-subtitle>
+    <span class="spacer"></span>
+    <button mat-icon-button (click)="onClose()" title="Close Subscription">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    <div *ngIf="error" class="error-message">
+      <mat-icon color="warn">error</mat-icon>
+      <span>{{ error }}</span>
+    </div>
+    <div class="fields-container" *ngIf="!error">
+      <div *ngFor="let item of fields | keyvalue: unsorted" class="field-row" [class.flash]="flashingFields[item.key]">
+        <span class="field-name">{{ item.key }}:</span>
+        <span class="field-value">{{ item.value }}</span>
+      </div>
+      <div *ngIf="(fields | keyvalue)?.length === 0" class="waiting-message">Waiting for data...</div>
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,74 @@
+.subscription-card {
+  margin: 10px;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+mat-card-header {
+  display: flex;
+  align-items: center;
+  
+  .spacer {
+    flex: 1 1 auto;
+  }
+}
+
+.fields-container {
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.5s ease-out;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.flash {
+    background-color: #fff59d; /* Light yellow highlight */
+    transition: none;
+  }
+}
+
+.field-name {
+  font-weight: bold;
+  color: #555;
+  margin-right: 10px;
+}
+
+.field-value {
+  color: #000;
+  text-align: right;
+  word-break: break-all;
+}
+
+.waiting-message {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  font-style: italic;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  color: #f44336;
+  background-color: #ffebee;
+  border-radius: 4px;
+  
+  mat-icon {
+    margin-right: 10px;
+  }
+  
+  span {
+    font-size: 14px;
+  }
+}

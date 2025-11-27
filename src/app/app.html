@@ -1,0 +1,53 @@
+<div class="app-container">
+  <mat-toolbar color="primary">
+    <span>NGRT WS Viewer</span>
+    <span class="spacer"></span>
+    <button mat-button *ngIf="connected" (click)="disconnect()">
+      <mat-icon>link_off</mat-icon> Disconnect
+    </button>
+    <button mat-button *ngIf="!connected" (click)="reconnect()">
+      <mat-icon>link</mat-icon> Connect
+    </button>
+  </mat-toolbar>
+
+  <div class="main-content">
+    <div *ngIf="!connected" class="connect-placeholder">
+      <p>Not connected. Please log in.</p>
+      <button mat-raised-button color="primary" (click)="reconnect()">Login</button>
+    </div>
+
+    <div *ngIf="connected" class="connected-content">
+      <div class="subscription-controls">
+        <mat-form-field appearance="fill">
+          <mat-label>Symbol</mat-label>
+          <input matInput [(ngModel)]="newSymbol" (keyup.enter)="addSubscription()">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Provider</mat-label>
+          <mat-select [(ngModel)]="newProvider" (selectionChange)="onProviderChange()">
+            <mat-option *ngFor="let p of providers" [value]="p.name">{{ p.name }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Type</mat-label>
+          <mat-select [(ngModel)]="newType">
+            <mat-option *ngFor="let t of subscriptionTypes" [value]="t.value">{{ t.label }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-raised-button color="accent" (click)="addSubscription()">Subscribe</button>
+      </div>
+
+      <div class="subscriptions-grid">
+        <app-subscription-pane
+          *ngFor="let sub of subscriptions"
+          [symbol]="sub.symbol"
+          [provider]="sub.provider"
+          [subscriptionType]="sub.subscriptionType"
+          (close)="removeSubscription(sub)">
+        </app-subscription-pane>
+      </div>
+    </div>
+  </div>
+
+  <app-log-panel class="bottom-panel"></app-log-panel>
+</div>

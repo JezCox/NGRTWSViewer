@@ -1,0 +1,31 @@
+<div class="log-container">
+  <div class="log-header">
+    <h3>WebSocket Logs ({{logs.length}})</h3>
+    <button mat-icon-button (click)="clearLogs()" title="Clear Logs">
+      <mat-icon>delete_sweep</mat-icon>
+    </button>
+  </div>
+  <div class="log-list-container">
+    <mat-list>
+      <mat-list-item *ngFor="let log of logs" 
+                     (mouseenter)="onMouseEnter(log, $event)" 
+                     (mouseleave)="onMouseLeave()">
+        <span matListItemTitle>
+          [{{ log.timestamp | date:'mediumTime' }}] {{ log.direction | uppercase }}
+        </span>
+        <span matListItemLine>
+          {{ log.payload | json }}
+        </span>
+      </mat-list-item>
+    </mat-list>
+  </div>
+
+  <div class="custom-tooltip" 
+       *ngIf="hoveredLog" 
+       [style.left.px]="tooltipPosition.x" 
+       [style.top.px]="tooltipPosition.y"
+       (mouseenter)="onTooltipMouseEnter()"
+       (mouseleave)="onTooltipMouseLeave()">
+    {{ getTooltipText(hoveredLog) }}
+  </div>
+</div>

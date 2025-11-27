@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>Connect to RTDS</h2>
+<mat-dialog-content>
+  <form [formGroup]="loginForm" class="login-form">
+    <mat-form-field appearance="fill">
+      <mat-label>Host</mat-label>
+      <input matInput formControlName="host">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Port</mat-label>
+      <input matInput formControlName="port" type="number">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onConnect()" [disabled]="!loginForm.valid">Connect</button>
+</mat-dialog-actions>
