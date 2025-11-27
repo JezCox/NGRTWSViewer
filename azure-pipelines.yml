@@ -13,13 +13,14 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  node_version: '18.x'
+  node_version: '22.12.0'
   buildConfiguration: 'production'
 
 steps:
 - task: NodeTool@0
   inputs:
     versionSpec: '$(node_version)'
+    checkLatest: false
   displayName: 'Use Node $(node_version)'
 
 - task: Cache@2
@@ -36,8 +37,18 @@ steps:
 - script: npm run lint --if-present
   displayName: 'Lint (if present)'
 
-- script: npm run test -- --watch=false
-  displayName: 'Run unit tests'
+- script: sudo apt-get update; sudo apt-get install -y wget gnupg ca-certificates
+  displayName: 'Prepare apt for Chrome'
+
+- script: |
+    wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+    echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+    sudo apt-get update
+    sudo apt-get install -y google-chrome-stable
+  displayName: 'Install Google Chrome'
+
+- script: npm run test -- --watch=false --browsers=ChromeHeadless
+  displayName: 'Run unit tests (ChromeHeadless)'
   continueOnError: false
 
 - script: npm run build -- --configuration $(buildConfiguration)
