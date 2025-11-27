@@ -47,8 +47,8 @@ steps:
     sudo apt-get install -y google-chrome-stable
   displayName: 'Install Google Chrome'
 
-- script: npm run test -- --watch=false --browsers=ChromeHeadless
-  displayName: 'Run unit tests (ChromeHeadless)'
+- script: npm run test -- --watch=false
+  displayName: 'Run unit tests'
   continueOnError: false
 
 - script: npm run build -- --configuration $(buildConfiguration)
