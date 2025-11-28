@@ -28,7 +28,7 @@ steps:
     key: 'npm | "$(Agent.OS)" | package-lock.json'
     restoreKeys: |
       npm | "$(Agent.OS)"
-    path: ~/.npm
+    path: $(npm_config_cache)
   displayName: 'Cache npm'
 
 - script: npm ci
