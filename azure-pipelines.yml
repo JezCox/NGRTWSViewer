@@ -37,16 +37,6 @@ steps:
 - script: npm run lint --if-present
   displayName: 'Lint (if present)'
 
-- script: sudo apt-get update; sudo apt-get install -y wget gnupg ca-certificates
-  displayName: 'Prepare apt for Chrome'
-
-- script: |
-    wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-    echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-    sudo apt-get update
-    sudo apt-get install -y google-chrome-stable
-  displayName: 'Install Google Chrome'
-
 - script: npm run test -- --watch=false
   displayName: 'Run unit tests'
   continueOnError: false

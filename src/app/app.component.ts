@@ -1,9 +1,9 @@
 import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { LoginDialog } from './components/login-dialog/login-dialog';
-import { WebSocketService, ServiceProvider, MMT_TYPES } from './services/web-socket';
-import { SubscriptionPane } from './components/subscription-pane/subscription-pane';
-import { LogPanel } from './components/log-panel/log-panel';
+import { LoginDialog } from './components/login-dialog/login-dialog.component';
+import { WebSocketService, ServiceProvider, MMT_TYPES } from './services/web-socket.service';
+import { SubscriptionPane } from './components/subscription-pane/subscription-pane.component';
+import { LogPanel } from './components/log-panel/log-panel.component';
 import { CommonModule } from '@angular/common';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -40,8 +40,8 @@ interface SubscriptionTypeOption {
     SubscriptionPane,
     LogPanel
   ],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss'
 })
 export class App implements OnInit {
   connected = false;

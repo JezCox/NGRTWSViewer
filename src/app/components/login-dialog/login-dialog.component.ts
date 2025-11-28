@@ -15,8 +15,8 @@ import { MatButtonModule } from '@angular/material/button';
     MatInputModule,
     MatButtonModule
   ],
-  templateUrl: './login-dialog.html',
-  styleUrl: './login-dialog.scss',
+  templateUrl: './login-dialog.component.html',
+  styleUrl: './login-dialog.component.scss',
 })
 export class LoginDialog {
   loginForm: FormGroup;

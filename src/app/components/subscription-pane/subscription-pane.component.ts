@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
-import { WebSocketService, MMT_TYPES } from '../../services/web-socket';
+import { WebSocketService, MMT_TYPES } from '../../services/web-socket.service';
 import { Subscription } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,8 +10,8 @@ import { CommonModule, KeyValue } from '@angular/common';
   selector: 'app-subscription-pane',
   standalone: true,
   imports: [MatCardModule, CommonModule, MatButtonModule, MatIconModule],
-  templateUrl: './subscription-pane.html',
-  styleUrl: './subscription-pane.scss',
+  templateUrl: './subscription-pane.component.html',
+  styleUrl: './subscription-pane.component.scss',
 })
 export class SubscriptionPane implements OnInit, OnDestroy {
   @Input() symbol!: string;

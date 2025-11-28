@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef, HostListener } from '@angular/core';
-import { WebSocketService, LogEntry } from '../../services/web-socket';
+import { WebSocketService, LogEntry } from '../../services/web-socket.service';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { MatListModule } from '@angular/material/list';
@@ -11,8 +11,8 @@ import { MatIconModule } from '@angular/material/icon';
   selector: 'app-log-panel',
   standalone: true,
   imports: [CommonModule, MatListModule, MatTooltipModule, MatButtonModule, MatIconModule],
-  templateUrl: './log-panel.html',
-  styleUrl: './log-panel.scss',
+  templateUrl: './log-panel.component.html',
+  styleUrl: './log-panel.component.scss',
 })
 export class LogPanel implements OnInit, OnDestroy {
   logs: LogEntry[] = [];
