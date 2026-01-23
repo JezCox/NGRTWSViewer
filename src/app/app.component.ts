@@ -45,6 +45,7 @@ interface SubscriptionTypeOption {
 })
 export class App implements OnInit {
   connected = false;
+  connectionError: string | null = null;
   subscriptions: SubscriptionConfig[] = [];
 
   // New subscription form model
@@ -64,6 +65,24 @@ export class App implements OnInit {
 
   ngOnInit() {
     this.openLoginDialog();
+
+    this.wsService.connectionStatus$.subscribe(isConnected => {
+      this.ngZone.run(() => {
+        if (this.connected && !isConnected) {
+           this.connectionError = 'Connection lost. Please reconnect.';
+        } else if (isConnected) {
+           this.connectionError = null;
+        }
+        this.connected = isConnected;
+        
+        if (!isConnected) {
+            this.providers = [];
+            this.subscriptions = [];
+        }
+        this.cdr.detectChanges();
+      });
+    });
+
     this.wsService.providers$.subscribe(services => {
       this.ngZone.run(() => {
         this.providers = services;
@@ -122,8 +141,11 @@ export class App implements OnInit {
     this.wsService.connect(host, port, username)
       .then(() => {
         console.log('Connection promise resolved');
+        // Explicitly set connected state to ensure UI updates, 
+        // in case the subscription update was missed or delayed.
         this.ngZone.run(() => {
           this.connected = true;
+          this.connectionError = null;
           this.cdr.detectChanges();
         });
       })
@@ -164,8 +186,7 @@ export class App implements OnInit {
     // But let's clear the list first.
     this.subscriptions = [];
     this.wsService.disconnect();
-    this.connected = false;
-    this.providers = [];
+    // Status update handled by subscription
   }
 
   reconnect() {

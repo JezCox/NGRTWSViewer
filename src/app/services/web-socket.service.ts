@@ -45,11 +45,13 @@ export class WebSocketService {
   private messageSubject = new Subject<any>();
   private logSubject = new ReplaySubject<LogEntry>(100); // Keep last 100 logs
   private providersSubject = new Subject<ServiceProvider[]>();
+  private connectionStatusSubject = new Subject<boolean>();
   private nextStreamId = 2; // ID 1 is reserved for Login
 
   public messages$ = this.messageSubject.asObservable();
   public logs$ = this.logSubject.asObservable();
   public providers$ = this.providersSubject.asObservable();
+  public connectionStatus$ = this.connectionStatusSubject.asObservable();
 
   constructor() {}
 
@@ -103,6 +105,7 @@ export class WebSocketService {
                      if (msg.State && msg.State.Stream === 'Open' && msg.State.Data === 'Ok') {
                          console.log('Login successful');
                          this.requestDirectory();
+                         this.connectionStatusSubject.next(true);
                          resolve();
                      } else if (msg.State && (msg.State.Stream === 'Closed' || msg.State.Stream === 'ClosedRecover')) {
                          console.error('Login failed:', msg.State);
@@ -114,6 +117,7 @@ export class WebSocketService {
                          // but usually the first Refresh is the one.
                          if (msg.State && msg.State.Stream === 'Open' && msg.State.Data === 'Ok') {
                             this.requestDirectory();
+                            this.connectionStatusSubject.next(true);
                             resolve();
                          }
                      }
@@ -146,6 +150,7 @@ export class WebSocketService {
 
       this.socket.onclose = (event) => {
         console.log('WebSocket closed:', event.code, event.reason);
+        this.connectionStatusSubject.next(false);
         if (!event.wasClean) {
              // If closed uncleanly during connection
              // reject(new Error(`WebSocket closed with code ${event.code}`));
@@ -250,6 +255,7 @@ export class WebSocketService {
       this.socket.close();
       this.socket = null;
     }
+    this.connectionStatusSubject.next(false);
     // Reset state if needed
     this.nextStreamId = 2;
   }

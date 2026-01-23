@@ -18,11 +18,18 @@
 
 .connect-placeholder {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100%;
   color: #888;
   font-size: 1.2em;
+  gap: 16px;
+}
+
+.error-message {
+  color: #f44336; // Material Red 500
+  font-weight: bold;
 }
 
 .connected-content {

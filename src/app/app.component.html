@@ -12,7 +12,8 @@
 
   <div class="main-content">
     <div *ngIf="!connected" class="connect-placeholder">
-      <p>Not connected. Please log in.</p>
+      <p *ngIf="connectionError" class="error-message">{{ connectionError }}</p>
+      <p *ngIf="!connectionError">Not connected. Please log in.</p>
       <button mat-raised-button color="primary" (click)="reconnect()">Login</button>
     </div>
 

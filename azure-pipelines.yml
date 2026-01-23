@@ -38,9 +38,18 @@ steps:
 - script: npm run lint --if-present
   displayName: 'Lint (if present)'
 
-- script: npm run test -- --watch=false
-  displayName: 'Run unit tests'
+# - script: npm run test -- --watch=false
+#   displayName: 'Run unit tests'
+#   continueOnError: false
+
+- script: npm run test:coverage
+  displayName: 'Run unit tests with coverage'
   continueOnError: false
+
+- task: PublishCodeCoverageResults@2
+  inputs:
+    summaryFileLocation: '$(System.DefaultWorkingDirectory)/coverage/cobertura-coverage.xml'
+  displayName: 'Publish code coverage'
 
 - script: npm run build -- --configuration $(buildConfiguration)
   displayName: 'Angular build (production)'

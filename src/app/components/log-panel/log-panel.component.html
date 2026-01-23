@@ -11,7 +11,7 @@
                      (mouseenter)="onMouseEnter(log, $event)" 
                      (mouseleave)="onMouseLeave()">
         <span matListItemTitle>
-          [{{ log.timestamp | date:'mediumTime' }}] {{ log.direction | uppercase }}
+          [{{ log.timestamp | date:'HH:mm:ss.SSS' }}] {{ log.direction | uppercase }}
         </span>
         <span matListItemLine>
           {{ log.payload | json }}
